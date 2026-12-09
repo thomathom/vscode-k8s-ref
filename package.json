@@ -1,0 +1,91 @@
+{
+  "name": "k8s-ref",
+  "displayName": "k8s-ref: Kubernetes references",
+  "description": "Go to Definition, Hover and Find References for links between Kubernetes, OpenShift, Argo CD and Helm manifests, without a cluster.",
+  "version": "0.4.0",
+  "publisher": "thomathom",
+  "license": "MIT",
+  "author": {
+    "name": "Thomas Alexander Thomaßen"
+  },
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#0A1B36",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thomathom/vscode-k8s-ref.git"
+  },
+  "bugs": {
+    "url": "https://github.com/thomathom/vscode-k8s-ref/issues"
+  },
+  "homepage": "https://github.com/thomathom/vscode-k8s-ref#readme",
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "kubernetes",
+    "k8s",
+    "openshift",
+    "argocd",
+    "helm",
+    "yaml",
+    "go to definition",
+    "references"
+  ],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:yaml",
+    "onLanguage:helm",
+    "onLanguage:markdown"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "In Restricted Mode the workspace setting k8sRef.exclude is ignored.",
+      "restrictedConfigurations": [
+        "k8sRef.exclude"
+      ]
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "k8sRef.reindex",
+        "title": "k8s-ref: Reindex workspace"
+      }
+    ],
+    "configuration": {
+      "title": "k8s-ref",
+      "properties": {
+        "k8sRef.exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/node_modules/**",
+            "**/vendor/**",
+            "**/.terraform/**",
+            "**/charts/**/templates/**"
+          ],
+          "description": "Glob patterns (relative to the workspace folder) that are not indexed. files.exclude is applied as well. templates/ folders next to a Chart.yaml are always skipped."
+        }
+      }
+    }
+  },
+  "files": [
+    "extension.js",
+    "parse.js",
+    "glob.js",
+    "images/icon.png",
+    "LICENSE",
+    "CHANGELOG.md"
+  ]
+}
